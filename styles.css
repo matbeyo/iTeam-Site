@@ -2978,3 +2978,82 @@ ul {
         display: none;
     }
 }
+
+/* ========================================
+   Language switcher (Hebrew ⇄ English)
+   ======================================== */
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.25rem;
+    padding: 0.15rem 0.55rem;
+    border: 1px solid rgba(0, 31, 63, 0.2);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    line-height: 1.6;
+    white-space: nowrap;
+}
+
+.nav-links a.lang-switch:hover,
+.nav-links a.lang-switch:focus-visible {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+@media (max-width: 768px) {
+    .lang-switch {
+        min-width: 3rem;
+    }
+}
+
+/* ========================================
+   LTR (English pages: <html lang="en" dir="ltr">)
+   The base stylesheet is written for RTL; these rules mirror the
+   direction-specific pieces for the English version.
+   ======================================== */
+[dir="ltr"] body {
+    direction: ltr;
+}
+
+[dir="ltr"] .skip-to-content {
+    right: auto;
+    left: 1rem;
+}
+
+[dir="ltr"] .dropdown-menu {
+    right: auto;
+    left: 0;
+}
+
+[dir="ltr"] .service-card::before {
+    right: auto;
+    left: 0;
+}
+
+[dir="ltr"] .service-card li {
+    padding-right: 0;
+    padding-left: 1rem;
+}
+
+[dir="ltr"] .service-card li::before {
+    right: auto;
+    left: 0;
+}
+
+@media (max-width: 768px) {
+    [dir="ltr"] .why-teaser-inner {
+        text-align: left;
+    }
+
+    [dir="ltr"] .dropdown-menu {
+        padding-right: 0;
+        padding-left: 1rem;
+    }
+
+    [dir="ltr"] .about-features {
+        text-align: left;
+    }
+}

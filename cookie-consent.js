@@ -1,7 +1,8 @@
 /**
  * Cookie-consent banner — iTeam-sh
  *
- * Companion to analytics.js. Shows a one-time Hebrew banner asking the visitor
+ * Companion to analytics.js. Shows a one-time banner (Hebrew, or English on
+ * pages with <html lang="en">) asking the visitor
  * to accept or decline analytics cookies, then updates Google Consent Mode and
  * remembers the choice in localStorage (key: "iteam-cookie-consent").
  *
@@ -16,6 +17,30 @@
 
     var CONSENT_KEY = 'iteam-cookie-consent'; // shared with analytics.js: 'granted' | 'denied'
     var bannerEl = null;
+
+    // UI text by page language. The privacy policy exists in Hebrew only.
+    var isEnglish = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+    var T = isEnglish ? {
+        dir: 'ltr', align: 'left',
+        label: 'Cookie notice',
+        title: 'We respect your privacy',
+        desc: 'This website uses Google Analytics, Google Ads and Meta (Facebook) cookies ' +
+              'to analyze site traffic and improve your browsing experience, and for advertising and marketing. You can accept or decline. ',
+        more: 'Learn more (Hebrew)',
+        decline: 'Decline',
+        accept: 'Accept',
+        settings: 'Cookie settings'
+    } : {
+        dir: 'rtl', align: 'right',
+        label: 'הודעת קובצי Cookie',
+        title: 'אנו מכבדים את פרטיותך',
+        desc: 'אתר זה משתמש בקובצי Cookie של Google Analytics, Google Ads ו-Meta (Facebook) ' +
+              'כדי לנתח את התנועה באתר ולשפר את חוויית הגלישה, וכן לצורכי פרסום ושיווק. תוכלו לאשר או לדחות. ',
+        more: 'למידע נוסף',
+        decline: 'דחייה',
+        accept: 'אישור',
+        settings: 'הגדרות Cookie'
+    };
 
     // Reuse the gtag defined by analytics.js; fall back to a raw dataLayer push.
     function gtag() {
@@ -52,7 +77,7 @@
             'max-width:420px;width:calc(100% - 48px);background:#FFFFFF;color:#1a2332;',
             'border:1px solid rgba(0,31,63,0.12);border-radius:12px;',
             'box-shadow:0 12px 28px -6px rgba(0,31,63,0.18),0 4px 8px -4px rgba(0,31,63,0.10);',
-            'padding:20px 22px;font-family:"Heebo",Arial,sans-serif;direction:rtl;text-align:right;',
+            'padding:20px 22px;font-family:"Heebo",Arial,sans-serif;direction:' + T.dir + ';text-align:' + T.align + ';',
             'transform:translateY(16px);opacity:0;transition:opacity .3s ease,transform .3s ease;}',
             '.iteam-cc.is-visible{transform:translateY(0);opacity:1;}',
             '.iteam-cc__title{display:block;font-size:16px;font-weight:700;color:#001F3F;margin-bottom:6px;}',
@@ -84,15 +109,14 @@
         wrap.className = 'iteam-cc';
         wrap.setAttribute('role', 'dialog');
         wrap.setAttribute('aria-live', 'polite');
-        wrap.setAttribute('aria-label', 'הודעת קובצי Cookie');
+        wrap.setAttribute('aria-label', T.label);
         wrap.innerHTML =
-            '<strong class="iteam-cc__title">אנו מכבדים את פרטיותך</strong>' +
-            '<p class="iteam-cc__desc">אתר זה משתמש בקובצי Cookie של Google Analytics, Google Ads ו-Meta (Facebook) ' +
-            'כדי לנתח את התנועה באתר ולשפר את חוויית הגלישה, וכן לצורכי פרסום ושיווק. תוכלו לאשר או לדחות. ' +
-            '<a class="iteam-cc__link" href="/privacy-policy/">למידע נוסף</a></p>' +
+            '<strong class="iteam-cc__title">' + T.title + '</strong>' +
+            '<p class="iteam-cc__desc">' + T.desc +
+            '<a class="iteam-cc__link" href="/privacy-policy/"' + (isEnglish ? ' hreflang="he"' : '') + '>' + T.more + '</a></p>' +
             '<div class="iteam-cc__actions">' +
-            '<button type="button" class="iteam-cc__btn iteam-cc__btn--decline" data-cc-decline>דחייה</button>' +
-            '<button type="button" class="iteam-cc__btn iteam-cc__btn--accept" data-cc-accept>אישור</button>' +
+            '<button type="button" class="iteam-cc__btn iteam-cc__btn--decline" data-cc-decline>' + T.decline + '</button>' +
+            '<button type="button" class="iteam-cc__btn iteam-cc__btn--accept" data-cc-accept>' + T.accept + '</button>' +
             '</div>';
         wrap.querySelector('[data-cc-accept]').addEventListener('click', function () { choose('granted'); });
         wrap.querySelector('[data-cc-decline]').addEventListener('click', function () { choose('denied'); });
@@ -139,7 +163,7 @@
         a.href = '#';
         a.className = 'footer-accessibility-link';
         a.setAttribute('data-cookie-settings', '');
-        a.textContent = 'הגדרות Cookie';
+        a.textContent = T.settings;
         p.appendChild(a);
     }
 

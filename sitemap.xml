@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
@@ -7,6 +8,9 @@
     <!-- Homepage -->
     <url>
         <loc>https://iteam-sh.co.il/</loc>
+        <xhtml:link rel="alternate" hreflang="he" href="https://iteam-sh.co.il/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://iteam-sh.co.il/en/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://iteam-sh.co.il/"/>
         <lastmod>2026-11-10</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
@@ -15,6 +19,9 @@
     <!-- About Page -->
     <url>
         <loc>https://iteam-sh.co.il/about/</loc>
+        <xhtml:link rel="alternate" hreflang="he" href="https://iteam-sh.co.il/about/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://iteam-sh.co.il/en/about/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://iteam-sh.co.il/about/"/>
         <lastmod>2026-11-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
@@ -23,6 +30,9 @@
     <!-- Why IT Article -->
     <url>
         <loc>https://iteam-sh.co.il/why-it/</loc>
+        <xhtml:link rel="alternate" hreflang="he" href="https://iteam-sh.co.il/why-it/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://iteam-sh.co.il/en/why-it/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://iteam-sh.co.il/why-it/"/>
         <lastmod>2026-11-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
@@ -46,6 +56,9 @@
     <!-- Service Pages -->
     <url>
         <loc>https://iteam-sh.co.il/services/it-management-support/</loc>
+        <xhtml:link rel="alternate" hreflang="he" href="https://iteam-sh.co.il/services/it-management-support/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://iteam-sh.co.il/en/services/it-management-support/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://iteam-sh.co.il/services/it-management-support/"/>
         <lastmod>2026-11-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -53,6 +66,9 @@
 
     <url>
         <loc>https://iteam-sh.co.il/services/cloud-services/</loc>
+        <xhtml:link rel="alternate" hreflang="he" href="https://iteam-sh.co.il/services/cloud-services/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://iteam-sh.co.il/en/services/cloud-services/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://iteam-sh.co.il/services/cloud-services/"/>
         <lastmod>2026-11-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -60,6 +76,9 @@
 
     <url>
         <loc>https://iteam-sh.co.il/services/cloud-backup/</loc>
+        <xhtml:link rel="alternate" hreflang="he" href="https://iteam-sh.co.il/services/cloud-backup/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://iteam-sh.co.il/en/services/cloud-backup/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://iteam-sh.co.il/services/cloud-backup/"/>
         <lastmod>2026-11-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -67,6 +86,9 @@
 
     <url>
         <loc>https://iteam-sh.co.il/services/it-optimization/</loc>
+        <xhtml:link rel="alternate" hreflang="he" href="https://iteam-sh.co.il/services/it-optimization/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://iteam-sh.co.il/en/services/it-optimization/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://iteam-sh.co.il/services/it-optimization/"/>
         <lastmod>2026-11-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -74,6 +96,9 @@
 
     <url>
         <loc>https://iteam-sh.co.il/services/cyber-security/</loc>
+        <xhtml:link rel="alternate" hreflang="he" href="https://iteam-sh.co.il/services/cyber-security/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://iteam-sh.co.il/en/services/cyber-security/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://iteam-sh.co.il/services/cyber-security/"/>
         <lastmod>2026-11-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -81,6 +106,9 @@
 
     <url>
         <loc>https://iteam-sh.co.il/services/infrastructure-projects/</loc>
+        <xhtml:link rel="alternate" hreflang="he" href="https://iteam-sh.co.il/services/infrastructure-projects/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://iteam-sh.co.il/en/services/infrastructure-projects/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://iteam-sh.co.il/services/infrastructure-projects/"/>
         <lastmod>2026-11-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -88,6 +116,9 @@
 
     <url>
         <loc>https://iteam-sh.co.il/services/it-consulting/</loc>
+        <xhtml:link rel="alternate" hreflang="he" href="https://iteam-sh.co.il/services/it-consulting/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://iteam-sh.co.il/en/services/it-consulting/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://iteam-sh.co.il/services/it-consulting/"/>
         <lastmod>2026-11-10</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -149,6 +180,109 @@
     <url>
         <loc>https://iteam-sh.co.il/articles/data-loss-prevention-microsoft-365/</loc>
         <lastmod>2026-11-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+
+
+    <!-- English version (/en/) -->
+
+    <url>
+        <loc>https://iteam-sh.co.il/en/</loc>
+        <xhtml:link rel="alternate" hreflang="he" href="https://iteam-sh.co.il/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://iteam-sh.co.il/en/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://iteam-sh.co.il/"/>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.8</priority>
+    </url>
+
+    <url>
+        <loc>https://iteam-sh.co.il/en/about/</loc>
+        <xhtml:link rel="alternate" hreflang="he" href="https://iteam-sh.co.il/about/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://iteam-sh.co.il/en/about/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://iteam-sh.co.il/about/"/>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+
+    <url>
+        <loc>https://iteam-sh.co.il/en/why-it/</loc>
+        <xhtml:link rel="alternate" hreflang="he" href="https://iteam-sh.co.il/why-it/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://iteam-sh.co.il/en/why-it/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://iteam-sh.co.il/why-it/"/>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.5</priority>
+    </url>
+
+    <url>
+        <loc>https://iteam-sh.co.il/en/services/it-management-support/</loc>
+        <xhtml:link rel="alternate" hreflang="he" href="https://iteam-sh.co.il/services/it-management-support/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://iteam-sh.co.il/en/services/it-management-support/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://iteam-sh.co.il/services/it-management-support/"/>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+
+    <url>
+        <loc>https://iteam-sh.co.il/en/services/cloud-services/</loc>
+        <xhtml:link rel="alternate" hreflang="he" href="https://iteam-sh.co.il/services/cloud-services/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://iteam-sh.co.il/en/services/cloud-services/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://iteam-sh.co.il/services/cloud-services/"/>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+
+    <url>
+        <loc>https://iteam-sh.co.il/en/services/cloud-backup/</loc>
+        <xhtml:link rel="alternate" hreflang="he" href="https://iteam-sh.co.il/services/cloud-backup/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://iteam-sh.co.il/en/services/cloud-backup/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://iteam-sh.co.il/services/cloud-backup/"/>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+
+    <url>
+        <loc>https://iteam-sh.co.il/en/services/it-optimization/</loc>
+        <xhtml:link rel="alternate" hreflang="he" href="https://iteam-sh.co.il/services/it-optimization/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://iteam-sh.co.il/en/services/it-optimization/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://iteam-sh.co.il/services/it-optimization/"/>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+
+    <url>
+        <loc>https://iteam-sh.co.il/en/services/cyber-security/</loc>
+        <xhtml:link rel="alternate" hreflang="he" href="https://iteam-sh.co.il/services/cyber-security/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://iteam-sh.co.il/en/services/cyber-security/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://iteam-sh.co.il/services/cyber-security/"/>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+
+    <url>
+        <loc>https://iteam-sh.co.il/en/services/infrastructure-projects/</loc>
+        <xhtml:link rel="alternate" hreflang="he" href="https://iteam-sh.co.il/services/infrastructure-projects/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://iteam-sh.co.il/en/services/infrastructure-projects/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://iteam-sh.co.il/services/infrastructure-projects/"/>
+        <lastmod>2026-12-02</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+
+    <url>
+        <loc>https://iteam-sh.co.il/en/services/it-consulting/</loc>
+        <xhtml:link rel="alternate" hreflang="he" href="https://iteam-sh.co.il/services/it-consulting/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://iteam-sh.co.il/en/services/it-consulting/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://iteam-sh.co.il/services/it-consulting/"/>
+        <lastmod>2026-12-02</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>

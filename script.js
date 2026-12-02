@@ -160,6 +160,32 @@ document.addEventListener('DOMContentLoaded', function() {
         input.style.borderColor = 'rgba(0, 31, 63, 0.12)';
     }
 
+    // UI strings for the form, by page language (<html lang="en"> → English).
+    var isEnglish = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+    var formText = isEnglish ? {
+        nameRequired: 'Please enter your full name',
+        companyRequired: 'Please enter your company name',
+        phoneRequired: 'Please enter a phone number',
+        phoneInvalid: 'Invalid phone number (e.g. 050-0000000 or +972-50-0000000)',
+        emailRequired: 'Please enter an email address',
+        emailInvalid: 'Invalid email address',
+        sending: 'Sending...',
+        successTitle: 'Your message has been sent!',
+        successBody: 'Thank you for contacting us. We will get back to you as soon as possible.',
+        sendError: 'There was an error sending the form. Please try again.'
+    } : {
+        nameRequired: 'נא להזין שם מלא',
+        companyRequired: 'נא להזין שם חברה',
+        phoneRequired: 'נא להזין מספר טלפון',
+        phoneInvalid: 'מספר טלפון לא תקין (לדוגמה: 050-0000000)',
+        emailRequired: 'נא להזין כתובת אימייל',
+        emailInvalid: 'כתובת אימייל לא תקינה',
+        sending: 'שולח...',
+        successTitle: 'הפנייה נשלחה בהצלחה!',
+        successBody: 'תודה שפנית אלינו. נחזור אליך בהקדם האפשרי.',
+        sendError: 'שגיאה בשליחת הטופס. אנא נסו שוב.'
+    };
+
     if (contactForm) {
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
@@ -177,31 +203,34 @@ document.addEventListener('DOMContentLoaded', function() {
 
             if (!nameInput.value.trim()) {
                 isValid = false;
-                setFieldError(nameInput, 'נא להזין שם מלא');
+                setFieldError(nameInput, formText.nameRequired);
             }
             if (!companyInput.value.trim()) {
                 isValid = false;
-                setFieldError(companyInput, 'נא להזין שם חברה');
+                setFieldError(companyInput, formText.companyRequired);
             }
 
-            // Phone validation (Israeli format)
-            var phoneRegex = /^0[0-9]{1,2}[-]?[0-9]{7}$/;
+            // Phone validation (Israeli format). English pages also accept the
+            // international form, e.g. +972-50-0000000 / +972 50 000 0000.
+            var phoneRegex = isEnglish
+                ? /^(0|\+972-?)[0-9]{1,2}-?[0-9]{7}$/
+                : /^0[0-9]{1,2}[-]?[0-9]{7}$/;
             if (!phoneInput.value.trim()) {
                 isValid = false;
-                setFieldError(phoneInput, 'נא להזין מספר טלפון');
+                setFieldError(phoneInput, formText.phoneRequired);
             } else if (!phoneRegex.test(phoneInput.value.replace(/\s/g, ''))) {
                 isValid = false;
-                setFieldError(phoneInput, 'מספר טלפון לא תקין (לדוגמה: 050-0000000)');
+                setFieldError(phoneInput, formText.phoneInvalid);
             }
 
             // Email validation
             var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailInput.value.trim()) {
                 isValid = false;
-                setFieldError(emailInput, 'נא להזין כתובת אימייל');
+                setFieldError(emailInput, formText.emailRequired);
             } else if (!emailRegex.test(emailInput.value)) {
                 isValid = false;
-                setFieldError(emailInput, 'כתובת אימייל לא תקינה');
+                setFieldError(emailInput, formText.emailInvalid);
             }
 
             if (isValid) {
@@ -215,7 +244,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 var submitBtn = contactForm.querySelector('button[type="submit"]');
                 var originalBtnText = submitBtn.textContent;
                 submitBtn.disabled = true;
-                submitBtn.textContent = 'שולח...';
+                submitBtn.textContent = formText.sending;
 
                 // Submit to Formspree via AJAX (no redirect)
                 fetch('https://formspree.io/f/mgolndpk', {
@@ -254,8 +283,8 @@ document.addEventListener('DOMContentLoaded', function() {
                             '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>' +
                             '<polyline points="22 4 12 14.01 9 11.01"/>' +
                             '</svg>' +
-                            '<h3>הפנייה נשלחה בהצלחה!</h3>' +
-                            '<p>תודה שפנית אלינו. נחזור אליך בהקדם האפשרי.</p>' +
+                            '<h3>' + formText.successTitle + '</h3>' +
+                            '<p>' + formText.successBody + '</p>' +
                             '</div>';
                     });
                 }).catch(function(error) {
@@ -265,7 +294,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     submitBtn.disabled = false;
                     submitBtn.textContent = originalBtnText;
                     console.error('Form submission error:', error);
-                    alert('שגיאה בשליחת הטופס. אנא נסו שוב.');
+                    alert(formText.sendError);
                 });
             }
         });
