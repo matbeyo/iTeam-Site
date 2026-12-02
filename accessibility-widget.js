@@ -30,6 +30,25 @@
 
     var prefs = loadPrefs();
 
+    // UI text by page language (<html lang="en"> → English). The accessibility
+    // statement exists in Hebrew only.
+    var isEnglish = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+    var T = isEnglish ? {
+        dir: 'ltr', open: 'Open accessibility menu', title: 'Accessibility', options: 'Accessibility options',
+        close: 'Close accessibility menu', fontSize: 'Text size', fontDown: 'Decrease text size', fontUp: 'Increase text size',
+        contrast: 'Contrast', high: 'High contrast', inverted: 'Inverted colors', tools: 'Tools',
+        links: 'Highlight links', cursor: 'Large cursor', animations: 'Stop animations', readable: 'Readable font',
+        lineHeight: 'Line spacing', letterSpacing: 'Letter spacing', reset: 'Reset settings',
+        statement: 'Accessibility statement (Hebrew)', prev: 'Previous', next: 'Next'
+    } : {
+        dir: 'rtl', open: 'פתח תפריט נגישות', title: 'נגישות', options: 'אפשרויות נגישות',
+        close: 'סגור תפריט נגישות', fontSize: 'גודל טקסט', fontDown: 'הקטן טקסט', fontUp: 'הגדל טקסט',
+        contrast: 'ניגודיות', high: 'ניגודיות גבוהה', inverted: 'צבעים הפוכים', tools: 'כלי עזר',
+        links: 'הדגשת קישורים', cursor: 'סמן גדול', animations: 'עצור אנימציות', readable: 'פונט קריא',
+        lineHeight: 'ריווח שורות', letterSpacing: 'ריווח אותיות', reset: 'איפוס הגדרות',
+        statement: 'הצהרת נגישות', prev: 'הקודם', next: 'הבא'
+    };
+
     // Inject styles
     var css = document.createElement('style');
     css.id = 'a11y-widget-styles';
@@ -58,7 +77,7 @@
             'padding:0;opacity:0;visibility:hidden;',
             'transform:translateY(calc(-50% - 12px));',
             'transition:opacity 0.25s,transform 0.25s,visibility 0.25s;',
-            'font-family:"Heebo",sans-serif;direction:rtl;',
+            'font-family:"Heebo",sans-serif;direction:' + T.dir + ';',
         '}',
         '.a11y-panel.open{opacity:1;visibility:visible;transform:translateY(-50%);}',
         '.a11y-panel-header{',
@@ -327,6 +346,17 @@
             '.a11y-font-btn{border:1px solid ButtonText;}',
         '}'
     ].join('');
+    // English (LTR) pages: page content starts on the left, so dock the
+    // button and panel on the right edge to keep them off headings and text.
+    if (isEnglish) {
+        css.textContent += [
+            '.a11y-fab,.a11y-panel{left:auto;right:24px;}',
+            '@media(max-width:400px){',
+                '.a11y-panel{left:8px;right:8px;}',
+                '.a11y-fab{left:auto;right:16px;}',
+            '}'
+        ].join('');
+    }
     document.head.appendChild(css);
 
     // Accessibility statement lives at the site root. Use a root-relative
@@ -338,8 +368,8 @@
     // Floating button
     var fab = document.createElement('button');
     fab.className = 'a11y-fab';
-    fab.setAttribute('aria-label', 'פתח תפריט נגישות');
-    fab.setAttribute('title', 'נגישות');
+    fab.setAttribute('aria-label', T.open);
+    fab.setAttribute('title', T.title);
     fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm9 7h-6.5l-1 8.5 3 4.5h-3l-2.5-4-2.5 4h-3l3-4.5-1-8.5H3V7h18v2z"/></svg>';
     document.body.appendChild(fab);
 
@@ -347,78 +377,78 @@
     var panel = document.createElement('div');
     panel.className = 'a11y-panel';
     panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-label', 'אפשרויות נגישות');
+    panel.setAttribute('aria-label', T.options);
     panel.setAttribute('aria-modal', 'false');
     panel.innerHTML = [
         '<div class="a11y-panel-header">',
-            '<h3>נגישות</h3>',
-            '<button class="a11y-panel-close" aria-label="סגור תפריט נגישות">&times;</button>',
+            '<h3>' + T.title + '</h3>',
+            '<button class="a11y-panel-close" aria-label="' + T.close + '">&times;</button>',
         '</div>',
         '<div class="a11y-panel-body">',
 
             // Font size
             '<div class="a11y-group">',
-                '<span class="a11y-group-label">גודל טקסט</span>',
+                '<span class="a11y-group-label">' + T.fontSize + '</span>',
                 '<div class="a11y-font-row">',
-                    '<button class="a11y-font-btn" data-action="font-down" aria-label="הקטן טקסט">−</button>',
+                    '<button class="a11y-font-btn" data-action="font-down" aria-label="' + T.fontDown + '">−</button>',
                     '<span class="a11y-font-value" id="a11yFontValue">100%</span>',
-                    '<button class="a11y-font-btn" data-action="font-up" aria-label="הגדל טקסט">+</button>',
+                    '<button class="a11y-font-btn" data-action="font-up" aria-label="' + T.fontUp + '">+</button>',
                 '</div>',
             '</div>',
 
             // Contrast
             '<div class="a11y-group">',
-                '<span class="a11y-group-label">ניגודיות</span>',
+                '<span class="a11y-group-label">' + T.contrast + '</span>',
                 '<div class="a11y-row">',
                     '<button class="a11y-btn" data-action="contrast-high">',
                         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2v20a10 10 0 0 0 0-20z" fill="currentColor"/></svg>',
-                        'ניגודיות גבוהה',
+                        T.high,
                     '</button>',
                     '<button class="a11y-btn" data-action="contrast-inverted">',
                         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"/></svg>',
-                        'צבעים הפוכים',
+                        T.inverted,
                     '</button>',
                 '</div>',
             '</div>',
 
             // Toggles
             '<div class="a11y-group">',
-                '<span class="a11y-group-label">כלי עזר</span>',
+                '<span class="a11y-group-label">' + T.tools + '</span>',
                 '<div class="a11y-row" style="margin-bottom:8px">',
                     '<button class="a11y-btn" data-action="links">',
                         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
-                        'הדגשת קישורים',
+                        T.links,
                     '</button>',
                     '<button class="a11y-btn" data-action="cursor">',
                         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l3.06 13.06L10.88 12 15 14 5 3z"/></svg>',
-                        'סמן גדול',
+                        T.cursor,
                     '</button>',
                 '</div>',
                 '<div class="a11y-row" style="margin-bottom:8px">',
                     '<button class="a11y-btn" data-action="animations">',
                         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg>',
-                        'עצור אנימציות',
+                        T.animations,
                     '</button>',
                     '<button class="a11y-btn" data-action="readable">',
                         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>',
-                        'פונט קריא',
+                        T.readable,
                     '</button>',
                 '</div>',
                 '<div class="a11y-row">',
                     '<button class="a11y-btn" data-action="lineHeight">',
                         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10H7"/><path d="M21 6H3"/><path d="M21 14H3"/><path d="M21 18H7"/></svg>',
-                        'ריווח שורות',
+                        T.lineHeight,
                     '</button>',
                     '<button class="a11y-btn" data-action="letterSpacing">',
                         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 8h10"/><path d="M3 12h18"/><path d="M7 16h10"/><path d="M3 4l3 4-3 4"/><path d="M21 4l-3 4 3 4"/></svg>',
-                        'ריווח אותיות',
+                        T.letterSpacing,
                     '</button>',
                 '</div>',
             '</div>',
 
             // Reset
-            '<button class="a11y-reset" data-action="reset">איפוס הגדרות</button>',
-            '<a href="' + a11yPageHref + '" class="a11y-statement-link">הצהרת נגישות</a>',
+            '<button class="a11y-reset" data-action="reset">' + T.reset + '</button>',
+            '<a href="' + a11yPageHref + '" class="a11y-statement-link"' + (isEnglish ? ' hreflang="he"' : '') + '>' + T.statement + '</a>',
 
         '</div>'
     ].join('');
@@ -470,14 +500,15 @@
 
             var prevBtn = document.createElement('button');
             prevBtn.className = 'a11y-marquee-nav prev';
-            prevBtn.setAttribute('aria-label', 'הקודם');
-            prevBtn.innerHTML = '&#8250;'; // RTL: right chevron means "previous"
+            prevBtn.setAttribute('aria-label', T.prev);
+            // The prev button sits on the left; its chevron follows the reading direction.
+            prevBtn.innerHTML = isEnglish ? '&#8249;' : '&#8250;';
             wrapper.appendChild(prevBtn);
 
             var nextBtn = document.createElement('button');
             nextBtn.className = 'a11y-marquee-nav next';
-            nextBtn.setAttribute('aria-label', 'הבא');
-            nextBtn.innerHTML = '&#8249;'; // RTL: left chevron means "next"
+            nextBtn.setAttribute('aria-label', T.next);
+            nextBtn.innerHTML = isEnglish ? '&#8250;' : '&#8249;';
             wrapper.appendChild(nextBtn);
 
             var track = marquee.querySelector('.partners-track, .customers-track');

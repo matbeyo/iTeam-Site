@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Marketing site for iTeam-sh (IT services, Ra'anana), live at https://iteam-sh.co.il. Hebrew, RTL (`lang="he" dir="rtl"`). See also `README.md`, `articles/README.md` (publishing an article) and `products/README.md` (adding a product page).
+Marketing site for iTeam-sh (IT services, Ra'anana), live at https://iteam-sh.co.il. Hebrew, RTL (`lang="he" dir="rtl"`). Core pages also have an English, LTR version under `/en/` (see *Bilingual site* below). See also `README.md`, `articles/README.md` (publishing an article) and `products/README.md` (adding a product page).
 
 ## Commands
 
@@ -28,6 +28,15 @@ Marketing site for iTeam-sh (IT services, Ra'anana), live at https://iteam-sh.co
 **Paid landing pages (`lp/<name>/`):** campaign pages for Meta ads. They are `noindex, follow`, canonical to the matching `/services/` page, and are kept out of `sitemap.xml` and site navigation. Each has its own form with hidden `_subject` / `מקור` fields and a hidden `utm` field filled from `utm_*` + `fbclid` by an inline script, so every lead email shows its source. Build new ones by copying an existing LP.
 
 **Routing:** `staticwebapp.config.json` holds 301 redirects (legacy WordPress URLs, moved pages) and 404s for README/template paths; unknown paths 301 to `/`. Azure normalizes trailing slashes, so don't add both `/path` and `/path/` routes (it fails the deploy with "duplicate route"). When a URL moves, add a redirect and update canonical/OG/JSON-LD and `sitemap.xml`.
+
+## Bilingual site (Hebrew + English)
+
+- English pages mirror the Hebrew URL under `/en/` (`/about/` -> `/en/about/`). Currently translated: home, about, why-it and the services except `tikun-13`. Articles, products, `tikun-13`, the privacy policy, the accessibility statement and `lp/` are Hebrew only.
+- English pages are `lang="en" dir="ltr"` and use root-relative asset paths (`/styles.css`, `/images/...`). `styles.css` is written for RTL; direction-specific shared rules are mirrored in its `[dir="ltr"]` block at the end. Page-specific inline styles are mirrored in each English page.
+- Every page with an English twin carries hreflang `he`, `en` and `x-default` (Hebrew) plus `og:locale:alternate`, in both languages, and both URLs are in `sitemap.xml` with `xhtml:link` alternates. When adding or renaming a twin, update both pages and the sitemap.
+- The header has a language switcher (`.lang-switch`): "EN" on Hebrew pages (to the twin, or `/en/` when there is none) and "עב" on English pages. Header/footer changes must be made in both languages.
+- `script.js`, `cookie-consent.js` and `accessibility-widget.js` pick their UI text from `<html lang>`. The English contact form posts to the same Formspree form with `_subject` "(אנגלית)" and a hidden `שפה=EN` field, and lead tracking is unchanged.
+- When you edit the content of a page that has a twin, update the twin too (or flag it for translation).
 
 ## Conventions
 
