@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google tag (gtag.js) — Google Analytics -->
+    <script src="/analytics.js"></script>
+    <script>(function(){document.documentElement.setAttribute('data-theme','light');document.documentElement.classList.add('js');})();</script>
+    <title>שרת טרמינל בענן לעסקים: מה זה ולמי זה מתאים | iTeam-sh</title>
+    <meta name="description" content="שרת טרמינל בענן לעסקים: איך עובדים מכל מקום על תוכנות שמותקנות על שרת, ההבדל משרת במשרד, ממה מורכבת העלות ואיך עוברים בלי להשבית את העסק.">
+    <script id="article-config" type="application/json">
+    {"category": "ענן", "date": "2026-12-05", "author": "רונן סומברג", "authorTitle": "סמנכ\"ל טכנולוגיות מידע באייתים", "authorImage": "/images/CEO/ronen.jpg"}
+    </script>
+
+
+    <meta name="author" content="iTeam-sh">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="iTeam-sh">
+    <meta property="og:locale" content="he_IL">
+    <meta property="og:image" content="https://iteam-sh.co.il/images/og-default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://iteam-sh.co.il/images/og-default.png">
+
+    <link rel="icon" type="image/x-icon" href="../../images/fav.ico">
+    <link rel="icon" type="image/png" href="../../images/fav.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="../../styles.css?v=20261202">
+    <link rel="stylesheet" href="../../article.css?v=20261202">
+    <link rel="canonical" href="https://iteam-sh.co.il/articles/terminal-server-cloud/">
+    <meta property="og:url" content="https://iteam-sh.co.il/articles/terminal-server-cloud/">
+    <meta property="og:title" content="שרת טרמינל בענן לעסקים: מה זה ולמי זה מתאים | iTeam-sh">
+    <meta property="og:description" content="שרת טרמינל בענן לעסקים: איך עובדים מכל מקום על תוכנות שמותקנות על שרת, ההבדל משרת במשרד, ממה מורכבת העלות ואיך עוברים בלי להשבית את העסק.">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "Article", "headline": "שרת טרמינל בענן לעסקים: מה זה ולמי זה מתאים", "description": "שרת טרמינל בענן לעסקים: איך עובדים מכל מקום על תוכנות שמותקנות על שרת, ההבדל משרת במשרד, ממה מורכבת העלות ואיך עוברים בלי להשבית את העסק.", "image": "https://iteam-sh.co.il/images/og-default.png", "datePublished": "2026-12-05", "dateModified": "2026-12-05", "inLanguage": "he", "mainEntityOfPage": "https://iteam-sh.co.il/articles/terminal-server-cloud/", "author": {"@type": "Person", "name": "רונן סומברג", "jobTitle": "סמנכ\"ל טכנולוגיות מידע באייתים", "image": "https://iteam-sh.co.il/images/CEO/ronen.jpg"}, "publisher": {"@type": "Organization", "name": "iTeam-sh", "url": "https://iteam-sh.co.il/", "logo": {"@type": "ImageObject", "url": "https://iteam-sh.co.il/images/iteam-logo.png"}}}
+    </script>
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "דף הבית", "item": "https://iteam-sh.co.il/"}, {"@type": "ListItem", "position": 2, "name": "מאמרים", "item": "https://iteam-sh.co.il/articles/"}, {"@type": "ListItem", "position": 3, "name": "שרת טרמינל בענן לעסקים: מה זה ולמי זה מתאים"}]}
+    </script>
+    <script type="application/ld+json">
+    {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "מה ההבדל בין שרת טרמינל בענן ל-Azure Virtual Desktop?", "acceptedAnswer": {"@type": "Answer", "text": "שרת טרמינל (Remote Desktop Services) הוא שרת Windows Server שמנהלים בעצמכם, ועובדים רבים מתחברים אליו במקביל. Azure Virtual Desktop הוא שירות מנוהל של Microsoft שבו התשתית לניהול החיבורים מנוהלת על ידי Microsoft, ואפשר להריץ Windows 11 רב-משתמשים. לעסק קטן עם תוכנה אחת שתי האפשרויות טובות; הבחירה תלויה ברישוי הקיים, במספר המשתמשים ובדרישות התוכנה."}}, {"@type": "Question", "name": "האם התוכנות שלנו יעבדו על שרת טרמינל בענן?", "acceptedAnswer": {"@type": "Answer", "text": "ברוב המקרים כן. תוכנות הנהלת חשבונות, ERP ותוכנות ייעודיות שמותקנות על שרת עובדות גם בענן. לפני המעבר כדאי לבדוק עם ספק התוכנה את תנאי הרישוי, את התמיכה בעבודה רב-משתמשים ואת החיבור להתקנים מקומיים כמו מדפסות וקופות."}}, {"@type": "Question", "name": "האם מותר לחבר את שרת הטרמינל ישירות לאינטרנט?", "acceptedAnswer": {"@type": "Answer", "text": "לא כדאי. פורט RDP פתוח לאינטרנט הוא אחד מנתיבי החדירה הנפוצים בהתקפות כופרה. מתחברים דרך Gateway או VPN עם הזדהות דו-שלבית (MFA), או דרך Azure Virtual Desktop שלא דורש לפתוח פורטים נכנסים לשרת."}}, {"@type": "Question", "name": "ממה מורכבת העלות של שרת טרמינל בענן?", "acceptedAnswer": {"@type": "Answer", "text": "מכוח המחשוב (לפי מספר המשתמשים שעובדים במקביל), מהאחסון, מרישוי (רישיונות RDS או זכויות שימוש ב-Azure Virtual Desktop שכלולות בחלק מרישיונות Microsoft 365), מגיבוי ומניהול שוטף. כיבוי אוטומטי בשעות הלילה והתחייבות לשנה או שלוש מורידים משמעותית את עלות המחשוב."}}]}
+    </script>
+</head>
+<body>
+    <a href="#main-content" class="skip-to-content">דלג לתוכן הראשי</a>
+    <div id="blurry-filter" aria-hidden="true"></div>
+    <div class="reading-progress" aria-hidden="true"><span id="reading-bar"></span></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav" aria-label="ניווט ראשי">
+                <a href="/" class="logo" aria-label="iTeam-sh - חזרה לדף הבית">
+                    <img src="../../images/iteam-logo.png" alt="iTeam-sh לוגו" class="logo-img">
+                </a>
+                <ul class="nav-links" id="nav-links">
+                    <li class="nav-dropdown">
+                        <a href="/#services" class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">שירותים</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/services/it-consulting/">ייעוץ IT לעסקים</a></li>
+                            <li><a href="/services/infrastructure-projects/">הקמה ושדרוג מערכות</a></li>
+                            <li><a href="/services/it-management-support/">ניהול ותמיכה במחשוב</a></li>
+                            <li><a href="/services/it-optimization/">אופטימיזציה של מערכות IT</a></li>
+                            <li><a href="/services/cloud-services/">שירותי ענן לעסקים</a></li>
+                            <li><a href="/services/cloud-backup/">גיבוי בענן לעסקים</a></li>
+                            <li><a href="/services/cyber-security/">פתרונות אבטחת מידע</a></li>
+                            <li><a href="/services/tikun-13/">תיקון 13 — הגנת הפרטיות</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-dropdown">
+                        <a href="/products/" class="dropdown-toggle" aria-expanded="false" aria-haspopup="true">מוצרים</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/products/email-security-microsoft-365/">אבטחת אימייל ל-Microsoft 365</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="/about/">אודות</a></li>
+                    <li><a href="/why-it/">למה IT?</a></li>
+                    <li><a href="/articles/">מאמרים</a></li>
+                    <li><a href="tel:072-2504001" class="nav-phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 072-2504001</a></li>
+                    <li><a href="/#contact" class="btn btn-nav">צור קשר</a></li>
+                </ul>
+                <a href="/en/" class="lang-switch" lang="en" hreflang="en" aria-label="English version">EN</a>
+                <button class="mobile-menu-btn" aria-label="פתח תפריט" aria-expanded="false" aria-controls="nav-links">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <article>
+        <!-- Hero (badge, breadcrumb label, date/read-time pill are filled in automatically) -->
+        <header class="article-hero" aria-labelledby="article-title">
+            <div class="hero-grid" aria-hidden="true"></div>
+            <div class="hero-glow" aria-hidden="true"></div>
+            <canvas id="article-particles" class="hero-particles" aria-hidden="true"></canvas>
+            <div class="container">
+                <nav class="breadcrumb" aria-label="מיקום בניווט">
+                    <a href="/">דף הבית</a>
+                    <span class="breadcrumb-separator" aria-hidden="true">&larr;</span>
+                    <a href="/articles/">מאמרים</a>
+                    <span class="breadcrumb-separator" aria-hidden="true">&larr;</span>
+                    <span class="breadcrumb-current" aria-current="page"></span>
+                </nav>
+                <div class="article-hero-inner">
+                    <span class="article-badge"><span class="article-badge-dot" aria-hidden="true"></span><span class="badge-text"></span></span>
+                    <h1 id="article-title"><span class="mark-accent">שרת טרמינל בענן</span> לעסקים: מה זה ולמי זה מתאים</h1>
+                    <p class="article-lead">איך ממשיכים לעבוד על התוכנות שמותקנות על השרת, מכל מקום, בלי שרת שמזדקן בארון התקשורת.</p>
+                    <div class="article-meta"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Body -->
+        <div class="article-body-section">
+            <div class="container">
+                <div class="article-content">
+                    <p class="lead">בהרבה עסקים התוכנה החשובה ביותר עדיין לא נמצאת בענן: הנהלת חשבונות, ERP, תוכנת ניהול משרד או תוכנה ייעודית לענף. היא מותקנת על שרת במשרד, והעובדים מתחברים אליו בשולחן עבודה מרוחק. זה עובד, עד שהשרת מזדקן, עד שצריך לעבוד מהבית או מסניף נוסף, או עד שמתקפת כופרה נכנסת דרך חיבור מרוחק פתוח.</p>
+                    <p>שרת טרמינל בענן פותר את רוב הבעיות האלה בלי להחליף את התוכנה. במדריך הזה נסביר מה זה, למי זה מתאים, ממה מורכבת העלות, ואיך עוברים בלי להשבית את העסק.</p>
+
+                    <h2>מה זה שרת טרמינל בענן?</h2>
+                    <p>שרת טרמינל הוא שרת <span dir="ltr">Windows Server</span> שמריץ את התוכנות במקום המחשבים של העובדים. כל עובד מתחבר אליו מהמחשב, מהלפטופ בבית או אפילו מטאבלט, ורואה שולחן עבודה עם התוכנות והקבצים של העסק. בשם המקצועי זה נקרא <span dir="ltr">Remote Desktop Services</span>, או בקיצור RDS.</p>
+                    <p>שרת טרמינל <strong>בענן</strong> הוא אותו רעיון, רק שהשרת יושב בחוות שרתים של ספק ענן כמו Microsoft Azure ולא בארון במשרד. החומרה, החשמל, הקירור והחיבור לאינטרנט הם באחריות הספק, ואתם משלמים לפי הגודל שאתם צריכים. חלופה מודרנית היא <span dir="ltr">Azure Virtual Desktop</span>, שירות מנוהל של Microsoft לשולחנות עבודה וירטואליים.</p>
+
+                    <h2>למי שרת טרמינל בענן מתאים?</h2>
+                    <ul>
+                        <li><strong>עסקים עם תוכנה שמותקנת על שרת</strong> ואין לה גרסת ענן מלאה, או שגרסת הענן יקרה או חסרה יכולות.</li>
+                        <li><strong>עבודה היברידית וסניפים</strong>: עובדים מהבית, מנהלים בדרכים או סניף נוסף שצריכים את אותה תוכנה ואותם קבצים.</li>
+                        <li><strong>שרת במשרד שמגיע לסוף חייו</strong>: במקום לקנות שרת חדש לחמש שנים, עוברים למודל חודשי שגדל ומצטמצם עם העסק.</li>
+                        <li><strong>עסקים שמחזיקים מידע רגיש</strong> ורוצים שהמידע יישאר בשרת מרכזי ומגובה, ולא יתפזר על מחשבים ניידים.</li>
+                    </ul>
+                    <p>לעומת זאת, אם כל העבודה כבר מתבצעת בתוכנות ענן (מייל, Teams, SharePoint ומערכת SaaS), כנראה שאין צורך בשרת טרמינל, ומספיק לנהל היטב את <a href="/services/cloud-services/">שירותי הענן</a> הקיימים.</p>
+
+                    <h2>שרת טרמינל בענן מול שרת במשרד</h2>
+                    <ul>
+                        <li><strong>עלות:</strong> במשרד משלמים מראש על חומרה ורישוי. בענן משלמים חודשית, ואפשר להגדיל או להקטין לפי מספר העובדים.</li>
+                        <li><strong>זמינות:</strong> הפסקת חשמל או תקלה באינטרנט במשרד משביתות את כולם. בענן העובדים ממשיכים לעבוד מכל מקום עם חיבור לאינטרנט.</li>
+                        <li><strong>גיבוי והתאוששות:</strong> בענן קל לגבות את השרת כולו ולשחזר אותו במהירות. שילוב עם <a href="/services/cloud-backup/">גיבוי בענן</a> מחוץ לסביבה הראשית מגן גם מפני כופרה.</li>
+                        <li><strong>ביצועים:</strong> רוב התוכנות עובדות מצוין. תוכנות שעובדות מול מדפסות מקומיות, קופות או סורקים דורשות תכנון מראש.</li>
+                    </ul>
+
+                    <div class="callout callout-warning reveal">
+                        <span class="callout-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        </span>
+                        <div class="callout-body">
+                            <p class="callout-title">אזהרה</p>
+                            <p>אל תפתחו את פורט ה-RDP של השרת ישירות לאינטרנט, לא במשרד ולא בענן. זה אחד מנתיבי החדירה הנפוצים בהתקפות כופרה. מתחברים רק דרך Gateway או VPN עם הזדהות דו-שלבית.</p>
+                        </div>
+                    </div>
+
+                    <h2>ממה מורכבת העלות?</h2>
+                    <ol>
+                        <li><strong>כוח מחשוב</strong>: נקבע לפי מספר העובדים שעובדים <em>במקביל</em> ולפי כבדות התוכנה, לא לפי מספר העובדים הכולל.</li>
+                        <li><strong>אחסון</strong>: הדיסקים של השרת ונפח הקבצים.</li>
+                        <li><strong>רישוי</strong>: רישיונות RDS למשתמשים, או זכויות שימוש ב-<span dir="ltr">Azure Virtual Desktop</span> שכלולות בחלק מרישיונות Microsoft 365, כמו <span dir="ltr">Microsoft 365 Business Premium</span>. וכמובן רישוי התוכנה העסקית עצמה.</li>
+                        <li><strong>גיבוי, אבטחה וניהול שוטף</strong>: עדכונים, ניטור, הרשאות ותמיכה בעובדים.</li>
+                    </ol>
+                    <p>שני טריקים שחוסכים הרבה: כיבוי אוטומטי של השרת בשעות שבהן אף אחד לא עובד, והתחייבות לשנה או לשלוש שנים על כוח המחשוב במקום תשלום לפי שעה.</p>
+
+                    <div class="qa-card reveal">
+                        <span class="qa-tag">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            שאלה נפוצה
+                        </span>
+                        <p class="qa-question">"מה ההבדל בין שרת טרמינל בענן ל-Azure Virtual Desktop?"</p>
+                        <p class="qa-answer">שרת טרמינל (Remote Desktop Services) הוא שרת Windows Server שמנהלים בעצמכם, ועובדים רבים מתחברים אליו במקביל. Azure Virtual Desktop הוא שירות מנוהל של Microsoft שבו התשתית לניהול החיבורים מנוהלת על ידי Microsoft, ואפשר להריץ Windows 11 רב-משתמשים. לעסק קטן עם תוכנה אחת שתי האפשרויות טובות; הבחירה תלויה ברישוי הקיים, במספר המשתמשים ובדרישות התוכנה.</p>
+                    </div>
+
+                    <h2>איך עוברים לשרת טרמינל בענן בלי להשבית את העסק</h2>
+                    <ol>
+                        <li><strong>מיפוי</strong>: אילו תוכנות רצות על השרת, מה הרישוי שלהן, כמה עובדים עובדים במקביל, ואילו מדפסות והתקנים מחוברים.</li>
+                        <li><strong>בחירת פתרון וגודל</strong>: שרת טרמינל קלאסי או <span dir="ltr">Azure Virtual Desktop</span>, באיזה אזור ובאיזה גודל.</li>
+                        <li><strong>הקמה מאובטחת</strong>: הזדהות דו-שלבית, חיבור דרך Gateway, הרשאות לפי תפקיד ו<a href="/services/cyber-security/">הגנת סייבר</a> על השרת.</li>
+                        <li><strong>פיילוט</strong>: שניים או שלושה עובדים עובדים על השרת החדש שבוע, ומתקנים את מה שצץ.</li>
+                        <li><strong>מעבר בסוף שבוע</strong>: העברת הנתונים הסופית, בדיקות, ובבוקר כולם עובדים על השרת החדש. השרת הישן נשאר זמין לכמה שבועות לכל מקרה.</li>
+                    </ol>
+
+                    <div class="qa-card reveal">
+                        <span class="qa-tag">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            שאלה נפוצה
+                        </span>
+                        <p class="qa-question">"האם התוכנות שלנו יעבדו על שרת טרמינל בענן?"</p>
+                        <p class="qa-answer">ברוב המקרים כן. תוכנות הנהלת חשבונות, ERP ותוכנות ייעודיות שמותקנות על שרת עובדות גם בענן. לפני המעבר כדאי לבדוק עם ספק התוכנה את תנאי הרישוי, את התמיכה בעבודה רב-משתמשים ואת החיבור להתקנים מקומיים כמו מדפסות וקופות.</p>
+                    </div>
+                    <div class="qa-card reveal">
+                        <span class="qa-tag">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            שאלה נפוצה
+                        </span>
+                        <p class="qa-question">"האם מותר לחבר את שרת הטרמינל ישירות לאינטרנט?"</p>
+                        <p class="qa-answer">לא כדאי. פורט RDP פתוח לאינטרנט הוא אחד מנתיבי החדירה הנפוצים בהתקפות כופרה. מתחברים דרך Gateway או VPN עם הזדהות דו-שלבית (MFA), או דרך Azure Virtual Desktop שלא דורש לפתוח פורטים נכנסים לשרת.</p>
+                    </div>
+
+                    <div class="takeaways reveal">
+                    <p class="takeaways-title">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        מה כדאי לזכור
+                    </p>
+                    <ul>
+                        <li>שרת טרמינל בענן מאפשר לעבוד מכל מקום על התוכנות הקיימות, בלי להחליף אותן.</li>
+                        <li>הגודל נקבע לפי העובדים שעובדים במקביל, וכיבוי לילי והתחייבות מורידים את העלות.</li>
+                        <li>לעולם לא פותחים RDP לאינטרנט: רק Gateway או VPN עם הזדהות דו-שלבית.</li>
+                        <li>מעבר נכון כולל מיפוי, פיילוט ומעבר בסוף שבוע, עם גיבוי מחוץ לסביבה הראשית.</li>
+                    </ul>
+                    </div>
+
+                    <p>רוצים לקרוא עוד? כך <a href="/articles/managed-cloud-provider-guide/">בוחרים ספק ענן מנוהל</a>, ואם השרת הנוכחי כבר ישן, אנחנו מטפלים גם ב<a href="/services/infrastructure-projects/">הקמה ושדרוג של מערכות</a>.</p>
+
+                    <div class="inline-cta reveal">
+                        <div class="inline-cta-text">
+                            <strong>שוקלים להעביר את השרת לענן?</strong>
+                            <span>נבדוק אילו תוכנות רצות אצלכם, כמה משתמשים עובדים במקביל, ומה הפתרון המשתלם ביותר לעסק.</span>
+                        </div>
+                        <a href="/services/cloud-services/" class="btn btn-primary">לשירותי הענן שלנו</a>
+                    </div>
+
+
+                    <!-- end of article -->
+                    <a href="/articles/" class="article-back">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        חזרה לכל המאמרים
+                    </a>
+                </div>
+            </div>
+        </div>
+        </article>
+
+        <!-- Closing CTA (same on every article — no need to edit) -->
+        <section class="article-cta" aria-labelledby="article-cta-heading">
+            <div class="container">
+                <div class="article-cta-content reveal">
+                    <h2 id="article-cta-heading">רוצים שהטכנולוגיה תעבוד <span class="accent">בשביל העסק שלכם</span>?</h2>
+                    <p>ייעוץ ראשוני ללא עלות וללא התחייבות.</p>
+                    <div class="article-cta-buttons">
+                        <a href="/#contact" class="btn btn-primary">קבל הצעת מחיר</a>
+                        <a href="tel:072-2504001" class="btn btn-secondary">התקשרו: 072-2504001</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <img src="../../images/iteam-logo.png" alt="iTeam-sh לוגו" class="logo-img">
+                    </a>
+                    <p class="footer-company-name">אייתים מחשבים וטכנולוגיות מידע</p>
+                    <p>פתרונות IT מקצועיים לעסקים</p>
+                </div>
+                <div class="footer-links">
+                    <h4>מידע</h4>
+                    <ul>
+                        <li class="footer-info-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            רעננה
+                        </li>
+                        <li class="footer-info-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            א׳-ה׳ 09:00-18:00
+                        </li>
+                        <li class="footer-info-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                            <a href="/why-it/">למה צריך IT?</a>
+                        </li>
+                        <li class="footer-info-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            <a href="/articles/">מאמרים</a>
+                        </li>
+                        <li class="footer-info-item">
+                            <svg viewBox="0 0 24 24" style="fill:var(--accent-color);stroke:none" width="16" height="16" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                            <a href="https://www.linkedin.com/company/iteam-sh/" target="_blank" rel="noopener">עקבו אחרינו בלינקדאין</a>
+                        </li>
+                        <li class="footer-info-item">
+                            <svg viewBox="0 0 24 24" style="fill:var(--accent-color);stroke:none" width="16" height="16" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                            <a href="https://www.youtube.com/@iteam-sh" target="_blank" rel="noopener">צפו בנו ביוטיוב</a>
+                        </li>
+                        <li class="footer-info-item">
+                            <svg viewBox="0 0 24 24" style="fill:var(--accent-color);stroke:none" width="16" height="16" aria-hidden="true"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.026 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.93-1.956 1.886v2.265h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+                            <a href="https://www.facebook.com/iteamsh" target="_blank" rel="noopener">עקבו אחרינו בפייסבוק</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-services">
+                    <h4>השירותים שלנו</h4>
+                    <ul>
+                        <li><a href="/services/it-consulting/">ייעוץ IT</a></li>
+                        <li><a href="/services/cloud-services/">שירותי ענן</a></li>
+                        <li><a href="/services/cloud-backup/">גיבוי בענן</a></li>
+                        <li><a href="/services/cyber-security/">אבטחת מידע</a></li>
+                        <li><a href="/services/it-management-support/">תמיכה טכנית</a></li>
+                        <li><a href="/services/infrastructure-projects/">הקמה ושדרוג מערכות</a></li>
+                        <li><a href="/services/it-optimization/">אופטימיזציה</a></li>
+                        <li><a href="/services/tikun-13/">תיקון 13</a></li>
+                    </ul>
+                </div>
+                <div class="footer-services">
+                    <h4>מוצרים</h4>
+                    <ul>
+                        <li><a href="/products/email-security-microsoft-365/">אבטחת אימייל</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>צרו קשר</h4>
+                    <p><a href="tel:072-2504001">072-2504001</a></p>
+                    <p><a href="mailto:info@iteam-sh.co.il">info@iteam-sh.co.il</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 אייתים מחשבים וטכנולוגיות מידע. כל הזכויות שמורות. | <a href="/accessibility.html" class="footer-accessibility-link">הצהרת נגישות</a> | <a href="/privacy-policy/" class="footer-accessibility-link">מדיניות פרטיות</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" aria-label="חזרה למעלה">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <script src="../../script.js?v=20261202"></script>
+    <script src="../../article.js?v=20261202"></script>
+    <script src="../../accessibility-widget.js?v=20261202"></script>
+</body>
+</html>
