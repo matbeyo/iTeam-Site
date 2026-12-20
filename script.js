@@ -205,7 +205,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 isValid = false;
                 setFieldError(nameInput, formText.nameRequired);
             }
-            if (!companyInput.value.trim()) {
+            // Company and email are mandatory only where the field is marked
+            // `required` (the main contact forms). Landing pages leave them
+            // optional to keep the form short.
+            if (companyInput.required && !companyInput.value.trim()) {
                 isValid = false;
                 setFieldError(companyInput, formText.companyRequired);
             }
@@ -226,8 +229,10 @@ document.addEventListener('DOMContentLoaded', function() {
             // Email validation
             var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailInput.value.trim()) {
-                isValid = false;
-                setFieldError(emailInput, formText.emailRequired);
+                if (emailInput.required) {
+                    isValid = false;
+                    setFieldError(emailInput, formText.emailRequired);
+                }
             } else if (!emailRegex.test(emailInput.value)) {
                 isValid = false;
                 setFieldError(emailInput, formText.emailInvalid);
@@ -236,7 +241,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (isValid) {
                 // Set _replyto to the user's email so replies go to them
                 var replyToField = contactForm.querySelector('input[name="_replyto"]');
-                if (replyToField) {
+                if (replyToField && emailInput.value.trim()) {
                     replyToField.value = emailInput.value;
                 }
 

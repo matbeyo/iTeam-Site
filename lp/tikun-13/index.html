@@ -432,18 +432,29 @@
         /* ---------- sticky mobile CTA ---------- */
         .es-sticky-cta { display: none; }
         @media (max-width: 620px) {
+            /* bottom bar: main CTA to the form + call + WhatsApp */
             .es-sticky-cta {
-                display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-                position: fixed; inset-inline: 14px; bottom: 14px; z-index: 95;
-                padding: 0.95rem 1.2rem; border-radius: var(--radius-md);
-                background: linear-gradient(180deg, var(--es-teal), var(--accent-color));
-                color: #fff; font-weight: 700; font-size: 1rem;
-                box-shadow: 0 12px 30px -8px rgba(13, 148, 136, 0.65);
+                display: flex; align-items: stretch; gap: 8px;
+                position: fixed; inset-inline: 10px; bottom: 10px; z-index: 95;
                 opacity: 0; transform: translateY(140%); pointer-events: none;
                 transition: opacity 0.3s ease, transform 0.3s ease;
             }
             .es-sticky-cta.is-visible { opacity: 1; transform: none; pointer-events: auto; }
-            .es-sticky-cta svg { width: 18px; height: 18px; }
+            .es-sticky-cta a {
+                display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+                border-radius: var(--radius-md); font-weight: 700; text-decoration: none;
+                box-shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.45);
+            }
+            .es-sticky-cta .es-sticky-main {
+                flex: 1; flex-direction: row; padding: 0.95rem 0.8rem; font-size: 1rem; color: #fff;
+                background: linear-gradient(180deg, var(--es-teal), var(--accent-color));
+            }
+            .es-sticky-cta .es-sticky-icon {
+                width: 64px; padding: 0.45rem 0.2rem; font-size: 0.72rem;
+                background: #fff; color: var(--primary-color); border: 1px solid rgba(15, 23, 42, 0.12);
+            }
+            .es-sticky-cta .es-sticky-icon svg { width: 20px; height: 20px; }
+            .es-sticky-cta .es-sticky-icon.is-wa svg { color: #25d366; }
             /* lift back-to-top above the sticky bar so they don't collide */
             .back-to-top { bottom: 84px; }
         }
@@ -642,8 +653,8 @@
                                 <span class="form-error" id="name-error" role="alert"></span>
                             </div>
                             <div class="form-group">
-                                <label for="company">שם החברה *</label>
-                                <input type="text" id="company" name="company" autocomplete="organization" required placeholder="שם העסק שלך" aria-describedby="company-error">
+                                <label for="company">שם החברה (לא חובה)</label>
+                                <input type="text" id="company" name="company" autocomplete="organization" placeholder="שם העסק שלך" aria-describedby="company-error">
                                 <span class="form-error" id="company-error" role="alert"></span>
                             </div>
                             <div class="form-group">
@@ -652,8 +663,8 @@
                                 <span class="form-error" id="phone-error" role="alert"></span>
                             </div>
                             <div class="form-group">
-                                <label for="email">אימייל *</label>
-                                <input type="email" id="email" name="email" autocomplete="email" required placeholder="your@email.com" aria-describedby="email-error">
+                                <label for="email">אימייל (לא חובה)</label>
+                                <input type="email" id="email" name="email" autocomplete="email" placeholder="your@email.com" aria-describedby="email-error">
                                 <span class="form-error" id="email-error" role="alert"></span>
                             </div>
                             <div class="form-group full-width">
@@ -837,10 +848,11 @@
     </footer>
 
     <!-- Sticky mobile CTA -->
-    <a href="#lead-form" class="es-sticky-cta" aria-hidden="true" tabindex="-1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        לשיחת אבחון חינם
-    </a>
+    <div class="es-sticky-cta" aria-hidden="true">
+        <a href="#lead-form" class="es-sticky-main" tabindex="-1">לשיחת אבחון חינם</a>
+        <a href="tel:072-2504001" class="es-sticky-icon" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>חייגו</span></a>
+        <a href="https://wa.me/972722504001?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%99%D7%97%D7%AA%20%D7%90%D7%91%D7%97%D7%95%D7%9F%20%D7%97%D7%99%D7%A0%D7%9D%20%D7%9C%D7%AA%D7%99%D7%A7%D7%95%D7%9F%2013" class="es-sticky-icon is-wa" target="_blank" rel="noopener" tabindex="-1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.817 11.817 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.477-.917zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg><span>וואצאפ</span></a>
+    </div>
 
     <script src="../../script.js"></script>
     <script>

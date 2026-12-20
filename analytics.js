@@ -108,6 +108,29 @@
         sendMetaServerLead(metaEventId);
     };
 
+    // --- Contact clicks on the paid landing pages (lp/) ---
+    // Many ad visitors call or open WhatsApp instead of filling in the form,
+    // and those leads were invisible. Each click on a tel: or wa.me link is
+    // logged as a GA4 custom event "contact_click" (method: phone|whatsapp;
+    // GA4 has no recommended event for this) and as the Meta standard event
+    // "Contact". No personal data is sent; both honor consent exactly like
+    // the lead events above (Consent Mode for Google, the consent-aware
+    // wrapper for Meta).
+    window.iteamTrackContact = function (method) {
+        gtag('event', 'contact_click', { method: method, send_to: GA_MEASUREMENT_ID });
+        if (window.iteamMetaPixel && typeof window.iteamMetaPixel.track === 'function') {
+            window.iteamMetaPixel.track('Contact');
+        }
+    };
+    document.addEventListener('click', function (e) {
+        if (!document.body || !document.body.classList.contains('lp-page')) return;
+        var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('tel:') === 0) window.iteamTrackContact('phone');
+        else if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) window.iteamTrackContact('whatsapp');
+    }, true);
+
     var PAGE_LOADED_AT = Date.now(); // ≈ when the visitor landed from the ad
     function sendMetaServerLead(eventId) {
         try {
